@@ -1,0 +1,5 @@
+{
+  "name": "Antigravity English",
+  "description": "A beginner-to-advanced English learning app with AI-powered features, real-time translation, and voice interaction.",
+  "requestFramePermissions": ["microphone"]
+}

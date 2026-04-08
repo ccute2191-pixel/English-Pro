@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user information, progress, and settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "xp": { "type": "number" },
+        "streak": { "type": "number" },
+        "isPremium": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "level"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Defines a learning lesson.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "content": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "level", "content"]
+    },
+    "UserProgress": {
+      "title": "User Progress",
+      "description": "Tracks a user's progress on a specific lesson.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "score": { "type": "number" },
+        "lastAttempt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lessonId"]
+    },
+    "Sentence": {
+      "title": "Sentence",
+      "description": "A single sentence for practice.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "translation": { "type": "string" },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "category": { "type": "string" }
+      },
+      "required": ["text", "translation", "level"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/lessons/{lessonId}": {
+      "schema": "Lesson",
+      "description": "Available lessons."
+    },
+    "/users/{userId}/progress/{lessonId}": {
+      "schema": "UserProgress",
+      "description": "User-specific progress for each lesson."
+    },
+    "/sentences/{sentenceId}": {
+      "schema": "Sentence",
+      "description": "A collection of sentences for practice."
+    }
+  }
+}
